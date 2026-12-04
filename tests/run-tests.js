@@ -290,7 +290,7 @@ async function main() {
     await p.context().close();
   });
 
-  await test("T-21", "Required content is present: KBTU, major, school, 6 subjects, projects, activities, plans, contact, privacy", async () => {
+  await test("T-21", "Required content is present: KBTU, major, year, school, medal, plans, privacy, GitHub link", async () => {
     const p = await page();
     await p.goto(BASE + "/?lang=ru");
     const r = await p.evaluate(() => ({
@@ -330,6 +330,45 @@ async function main() {
     const text = await p.evaluate(() => document.body.innerText + document.characterSet);
     for (const ch of "әғқңөұүі") assert(text.includes(ch), "letter not found: " + ch);
     assert(text.endsWith("UTF-8"), "charset not UTF-8");
+    await p.context().close();
+  });
+
+  await test("T-25", "Subjects: six subjects, each with a name and a description, in all three languages", async () => {
+    const p = await page();
+    for (const l of ["kk", "ru", "en"]) {
+      await p.goto(`${BASE}/?lang=${l}`);
+      const rows = await p.$$eval("#subjects .row", (rs) => rs.map((r) => [r.querySelector(".row__name").textContent.trim(), r.querySelector(".row__text").textContent.trim()]));
+      assert(rows.length === 6, `${l}: ${rows.length} subjects`);
+      assert(rows.every(([n, d]) => n.length > 2 && d.length > 15), `${l}: empty name or description`);
+    }
+    await p.context().close();
+  });
+
+  await test("T-26", "Privacy: statement shown in all languages; no forms, no cookies, nothing stored except the language", async () => {
+    const p = await page();
+    for (const [l, word] of [["en", "cookies"], ["ru", "cookies"], ["kk", "cookie"]]) {
+      await p.goto(`${BASE}/?lang=${l}`);
+      const t = await p.textContent('[data-section="privacy"]');
+      assert(t.includes(word), `${l}: privacy text does not mention ${word}`);
+    }
+    await p.click('[data-testid="lang-ru"]');
+    const r = await p.evaluate(() => ({ forms: document.forms.length, inputs: document.querySelectorAll("input,textarea,select").length, cookie: document.cookie, keys: Object.keys(localStorage) }));
+    assert(r.forms === 0 && r.inputs === 0, "form or input found");
+    assert(r.cookie === "", "cookie set: " + r.cookie);
+    assert(r.keys.join() === "site-lang", "unexpected storage keys: " + r.keys);
+    await p.context().close();
+  });
+
+  await test("T-27", "Sport and plans: four achievements, three interests and three plans are shown", async () => {
+    const p = await page();
+    await p.goto(BASE + "/?lang=ru");
+    const r = await p.evaluate(() => ({
+      ach: document.querySelectorAll('[data-section="activities"] .podium li').length,
+      int: document.querySelectorAll('[data-section="activities"] .chips li').length,
+      plans: [...document.querySelectorAll('[data-section="plans"] .route__step')].map((s) => s.textContent.trim()),
+    }));
+    assert(r.ach === 4 && r.int === 3, JSON.stringify(r));
+    assert(r.plans.length === 3 && r.plans.some((t) => t.includes("магистратур")), "plans: " + r.plans);
     await p.context().close();
   });
 

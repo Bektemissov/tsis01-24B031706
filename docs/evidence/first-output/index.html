@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.title">Iskander Bektemissov — Information Systems student at KBTU</title>
+  <meta name="description" data-i18n-content="meta.desc" content="Personal website of Iskander Bektemissov: education at KBTU, completed subjects, projects, sport and plans.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d0e10">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/i18n.js"></script>
+  <script src="js/boot.js"></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="bar" id="top">
+    <div class="bar__inner">
+      <a class="brand" href="#top" aria-label="Iskander Bektemissov" data-i18n-aria="brand">
+        <span class="brand__mark" aria-hidden="true">IB</span>
+      </a>
+
+      <nav class="nav" id="site-nav" aria-label="Main navigation" data-i18n-aria="nav.label">
+        <ul>
+          <li><a href="#education" data-i18n="nav.education">Education</a></li>
+          <li><a href="#subjects" data-i18n="nav.subjects">Subjects</a></li>
+          <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+          <li><a href="#activities" data-i18n="nav.activities">Sport</a></li>
+          <li><a href="#plans" data-i18n="nav.plans">Plans</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="langs" role="group" aria-label="Choose language" data-i18n-aria="lang.label">
+        <button type="button" class="langs__btn" data-lang="kk" data-testid="lang-kk" lang="kk" aria-label="Қазақша" aria-pressed="false">KK</button>
+        <button type="button" class="langs__btn" data-lang="ru" data-testid="lang-ru" lang="ru" aria-label="Русский" aria-pressed="false">RU</button>
+        <button type="button" class="langs__btn" data-lang="en" data-testid="lang-en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+      </div>
+
+      <button type="button" class="burger" data-testid="menu" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- HERO / INTRO -->
+    <section class="hero" data-section="intro" aria-labelledby="hero-name">
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="hero__inner wrap">
+        <p class="hero__kicker mono" data-i18n="hero.kicker">KBTU · Information Systems · 3rd year</p>
+        <h1 class="hero__name" id="hero-name">
+          <span class="hero__line"><span data-i18n="hero.first">Iskander</span></span>
+          <span class="hero__line hero__line--outline"><span data-i18n="hero.last">Bektemissov</span></span>
+        </h1>
+        <p class="hero__lead" data-i18n="hero.lead">I am a third-year Information Systems student at KBTU. I build web projects, and outside of study I do sport and follow cars and automotive engineering.</p>
+        <div class="hero__actions">
+          <a class="btn btn--solid" href="#projects"><span data-i18n="hero.cta">See projects</span> <span aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="https://github.com/Bektemissov" rel="noopener" target="_blank"><span data-i18n="hero.github">GitHub profile</span> <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <dl class="dash">
+          <div class="dash__cell"><dt class="mono" data-i18n="stat.year">year of study</dt><dd>3</dd></div>
+          <div class="dash__cell"><dt class="mono" data-i18n="stat.subjects">completed subjects</dt><dd>6</dd></div>
+          <div class="dash__cell"><dt class="mono" data-i18n="stat.projects">projects</dt><dd>2</dd></div>
+          <div class="dash__cell"><dt class="mono" data-i18n="stat.sports">sports with prize places</dt><dd>3</dd></div>
+        </dl>
+      </div>
+      <div class="checker" aria-hidden="true"></div>
+    </section>
+
+    <!-- 01 EDUCATION -->
+    <section class="sec wrap" id="education" data-section="education" aria-labelledby="edu-title">
+      <header class="sec__head">
+        <p class="sec__num mono"><span>01</span> <span data-i18n="edu.label">Education</span></p>
+        <h2 class="sec__title" id="edu-title" data-i18n="edu.title">Where I study</h2>
+      </header>
+      <ol class="track">
+        <li class="track__stop reveal">
+          <p class="track__when mono" data-i18n="edu.now">Now</p>
+          <h3 class="track__what" data-i18n="edu.kbtu">Kazakh-British Technical University (KBTU)</h3>
+          <p data-i18n="edu.kbtu.text">Bachelor's programme in Information Systems, currently in the 3rd year.</p>
+        </li>
+        <li class="track__stop reveal">
+          <p class="track__when mono" data-i18n="edu.before">Before university</p>
+          <h3 class="track__what" data-i18n="edu.school">School-lyceum No. 54 (KRSShL No. 54)</h3>
+          <p data-i18n="edu.school.text">Secondary education before entering KBTU.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 02 SUBJECTS -->
+    <section class="sec wrap" id="subjects" data-section="subjects" aria-labelledby="sub-title">
+      <header class="sec__head">
+        <p class="sec__num mono"><span>02</span> <span data-i18n="sub.label">Subjects</span></p>
+        <h2 class="sec__title" id="sub-title" data-i18n="sub.title">Completed subjects</h2>
+      </header>
+      <ul class="rows">
+        <li class="row reveal"><span class="row__i mono" aria-hidden="true">.01</span><h3 class="row__name" data-i18n="sub.la">Linear Algebra</h3><p class="row__text" data-i18n="sub.la.text">Vectors, matrices, systems of linear equations and linear transformations.</p></li>
+        <li class="row reveal"><span class="row__i mono" aria-hidden="true">.02</span><h3 class="row__name" data-i18n="sub.ns">Network and Security</h3><p class="row__text" data-i18n="sub.ns.text">How computer networks work and the basics of protecting them.</p></li>
+        <li class="row reveal"><span class="row__i mono" aria-hidden="true">.03</span><h3 class="row__name" data-i18n="sub.3d">3D Modeling</h3><p class="row__text" data-i18n="sub.3d.text">Building three-dimensional models of objects.</p></li>
+        <li class="row reveal"><span class="row__i mono" aria-hidden="true">.04</span><h3 class="row__name" data-i18n="sub.oop">Object-Oriented Programming</h3><p class="row__text" data-i18n="sub.oop.text">Classes and objects, inheritance, encapsulation and polymorphism.</p></li>
+        <li class="row reveal"><span class="row__i mono" aria-hidden="true">.05</span><h3 class="row__name" data-i18n="sub.ads">Algorithms and Data Structures</h3><p class="row__text" data-i18n="sub.ads.text">Sorting and searching, lists, trees, graphs and algorithm complexity.</p></li>
+        <li class="row reveal"><span class="row__i mono" aria-hidden="true">.06</span><h3 class="row__name" data-i18n="sub.ds">Discrete Structures</h3><p class="row__text" data-i18n="sub.ds.text">Logic, sets, relations, combinatorics and graph theory.</p></li>
+      </ul>
+    </section>
+
+    <!-- 03 PROJECTS -->
+    <section class="sec wrap" id="projects" data-section="projects" aria-labelledby="proj-title">
+      <header class="sec__head">
+        <p class="sec__num mono"><span>03</span> <span data-i18n="proj.label">Projects</span></p>
+        <h2 class="sec__title" id="proj-title" data-i18n="proj.title">What I have built</h2>
+      </header>
+      <div class="projects">
+        <article class="proj reveal">
+          <p class="proj__status mono"><span class="dot dot--live" aria-hidden="true"></span><span data-i18n="proj.gym.status">Online demo</span></p>
+          <h3 class="proj__name" data-i18n="proj.gym">Gym Booking System</h3>
+          <p data-i18n="proj.gym.text">A web application for booking classes at a gym.</p>
+          <p class="proj__note" data-i18n="proj.gym.note">Opens on the sign-in page of the demo.</p>
+          <a class="proj__link" href="https://gym-booking-system-rzzh.onrender.com/" rel="noopener" target="_blank"><span data-i18n="proj.gym.link">Open demo</span> <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="proj reveal">
+          <p class="proj__status mono"><span class="dot" aria-hidden="true"></span><span data-i18n="proj.lf.status">Runs locally</span></p>
+          <h3 class="proj__name" data-i18n="proj.lf">University Lost &amp; Found</h3>
+          <p data-i18n="proj.lf.text">A website for the university where people create posts about lost or found items and search through them.</p>
+          <p class="proj__note" data-i18n="proj.lf.note">No public link: the project runs only on my computer.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04 ACTIVITIES -->
+    <section class="sec wrap" id="activities" data-section="activities" aria-labelledby="act-title">
+      <header class="sec__head">
+        <p class="sec__num mono"><span>04</span> <span data-i18n="act.label">Sport</span></p>
+        <h2 class="sec__title" id="act-title" data-i18n="act.title">Sport and interests</h2>
+      </header>
+      <div class="split">
+        <div class="reveal">
+          <h3 class="split__head mono" data-i18n="act.ach">Achievements</h3>
+          <ul class="podium">
+            <li><span class="podium__tag mono" aria-hidden="true">P</span><span data-i18n="act.swim">Prize places in swimming competitions</span></li>
+            <li><span class="podium__tag mono" aria-hidden="true">P</span><span data-i18n="act.mma">Prize places in MMA</span></li>
+            <li><span class="podium__tag mono" aria-hidden="true">P</span><span data-i18n="act.tri">Prize places in triathlon</span></li>
+            <li><span class="podium__tag podium__tag--gold mono" aria-hidden="true">★</span><span data-i18n="act.medal">Elbasy Medal</span></li>
+          </ul>
+        </div>
+        <div class="reveal">
+          <h3 class="split__head mono" data-i18n="act.int">Interests</h3>
+          <ul class="chips">
+            <li data-i18n="act.auto">Automotive engineering</li>
+            <li data-i18n="act.gym">Gym training</li>
+            <li data-i18n="act.cars">Cars</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 PLANS -->
+    <section class="sec wrap" id="plans" data-section="plans" aria-labelledby="plan-title">
+      <header class="sec__head">
+        <p class="sec__num mono"><span>05</span> <span data-i18n="plan.label">Plans</span></p>
+        <h2 class="sec__title" id="plan-title" data-i18n="plan.title">Where I am heading</h2>
+      </header>
+      <ol class="route">
+        <li class="route__step reveal"><span class="route__n mono" aria-hidden="true">01</span><span data-i18n="plan.1">Finish my bachelor's degree</span></li>
+        <li class="route__step reveal"><span class="route__n mono" aria-hidden="true">02</span><span data-i18n="plan.2">Start a master's programme</span></li>
+        <li class="route__step reveal"><span class="route__n mono" aria-hidden="true">03</span><span data-i18n="plan.3">Start working as a junior at an IT company</span></li>
+      </ol>
+    </section>
+
+    <!-- 06 CONTACT + PRIVACY -->
+    <section class="sec wrap" id="contact" data-section="contact" aria-labelledby="con-title">
+      <header class="sec__head">
+        <p class="sec__num mono"><span>06</span> <span data-i18n="con.label">Contact</span></p>
+        <h2 class="sec__title" id="con-title" data-i18n="con.title">Get in touch</h2>
+      </header>
+      <div class="contact reveal">
+        <p class="contact__text" data-i18n="con.text">You can see my work and contact me on GitHub.</p>
+        <a class="contact__link" href="https://github.com/Bektemissov" rel="noopener" target="_blank">github.com/Bektemissov <span aria-hidden="true">↗</span></a>
+      </div>
+      <aside class="privacy reveal" data-section="privacy" aria-labelledby="priv-title">
+        <h3 class="privacy__title mono" id="priv-title" data-i18n="priv.title">Privacy</h3>
+        <p data-i18n="priv.text">This site has no forms, cookies, analytics or trackers and collects no data about visitors. Only the language you choose is saved in your browser.</p>
+        <p data-i18n="priv.omit">Phone number, address, grades and documents are intentionally not published.</p>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__inner">
+      <p class="mono" data-i18n="foot.copy">© 2026 Iskander Bektemissov</p>
+      <a class="mono" href="#top" data-i18n="foot.top">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>

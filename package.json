@@ -1,0 +1,12 @@
+{
+  "name": "tsis01-24b031706",
+  "private": true,
+  "description": "Personal website of Iskander Bektemissov (TSIS #01). Tooling only: nothing here is uploaded to the host.",
+  "scripts": {
+    "test": "node tests/run-tests.js",
+    "serve": "node tests/serve.js"
+  },
+  "devDependencies": {
+    "playwright": "1.52.0"
+  }
+}

@@ -1,0 +1,28 @@
+PASS  T-01  Every menu link points to an existing section
+PASS  T-02  Language button RU switches all text, <html lang> and title
+PASS  T-03  Language button KK switches all text, <html lang> and title
+PASS  T-04  Language button EN switches all text, <html lang> and title
+PASS  T-05  Chosen language is remembered after reload and on the 404 page
+PASS  T-06  ?lang= parameter and browser language pick the language; unknown values are ignored
+FAIL  T-07  Dictionary is complete: same keys in kk/ru/en, no empty values, every key used in HTML exists
+        -> key sets differ
+PASS  T-08  No horizontal scrolling at 320/375/768/1280/1920 px in all three languages
+PASS  T-09  Mobile menu (375 px) opens, closes with Escape and after choosing a link
+PASS  T-10  Links and assets: external links are HTTPS and answer, no http:// assets, no broken local files
+PASS  T-11  Accessibility basics: one h1, alt on images, labels on buttons, skip link, landmarks
+PASS  T-12  Keyboard: first Tab reaches the skip link, Enter moves focus to main, focus outline is visible
+FAIL  T-13  Text contrast is at least 4.5:1 for body text, labels, buttons and links
+        -> low contrast: A=2.28, A=2.28, A=2.28, A=2.28, A=2.28, A=2.28, langs__btn=2.28, langs__btn=2.28, hero__lead=2.28, mono=2.28, mono=2.28, mono=2.28, mono=2.28, sec__num mono=2.28, sec__num mono=2.28, row__text=2.28, row__text=2.28, row__text=2.28, row__text=2.28, row__text=2.28, row__text=2.28, sec__num mono=2.28, proj__status mono=2.04, P=2.04, proj__note=2.04, proj__status mono=2.04, P=2.04, proj__note=2.04, sec__num mono=2.28, sec__num mono=2.28, sec__num mono=2.28, contact__text=2.28, P=2.14, P=2.14, mono=2.28, mono=2.28
+PASS  T-14  Site still works when browser storage is blocked
+PASS  T-15  Security: no inline scripts/styles/handlers; script in ?lang= is not executed
+PASS  T-16  Reduced motion: all content is visible at once, without animation
+PASS  T-17  Without JavaScript the English content and menu links are readable
+PASS  T-18  No JavaScript errors on the home page and the 404 page
+PASS  T-19  Unknown address shows the custom 404 page with language buttons and a link home
+FAIL  T-20  Markers for the course checking script and required meta tags
+        -> sections: activities,contact,education,intro,privacy,projects,subjects
+PASS  T-21  Required content is present: KBTU, major, school, 6 subjects, projects, activities, plans, contact, privacy
+PASS  T-22  Whole site is small (under 100 KB) and loads nothing from other servers
+PASS  T-23  Server rules (.htaccess): custom 404, HTTPS redirect, security headers, UTF-8, no folder listing
+PASS  T-24  Kazakh letters (ә ғ қ ң ө ұ ү і) are in the text and rendered as UTF-8
+Total: 24, passed: 21, failed: 3

@@ -8,7 +8,7 @@ Iskander Bektemissov (Искандер Бектемисов) — KBTU, Informati
 
 | What | Where |
 | --- | --- |
-| Live site | https://TODO.freedev.app |
+| Live site | https://bektemissov.freedev.app |
 | Repository | https://github.com/Bektemissov/tsis01-24B031706 |
 | Graded release | tag `v1.0` |
 | Hosting | InfinityFree, free plan and free subdomain, HTTPS |

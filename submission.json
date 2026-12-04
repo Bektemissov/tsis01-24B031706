@@ -1,0 +1,22 @@
+{
+  "student_id": "24B031706",
+  "full_name": "Iskander Bektemissov",
+  "group": "",
+  "site_url": "https://bektemissov.freedev.app",
+  "repo_url": "https://github.com/Bektemissov/tsis01-24B031706",
+  "release_tag": "v1.0",
+  "vibe_platform": "Claude (Anthropic) — Claude desktop app, Code tab (agent mode), model claude-opus-5-5",
+  "vibe_project_url": "",
+  "languages": [
+    "kk",
+    "ru",
+    "en"
+  ],
+  "has_auth": false,
+  "known_limitations": [
+    "Kazakh and Russian text is applied by JavaScript; without JavaScript the site is in English only.",
+    "Automated tests run in Chromium only; Safari was checked by hand.",
+    "Free InfinityFree hosting may show its own browser check on the first visit and has no uptime guarantee.",
+    "Kazakh and Russian translations were not proofread by a second native speaker."
+  ]
+}

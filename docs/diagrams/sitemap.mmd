@@ -1,0 +1,13 @@
+%% Sitemap: one page with anchored sections + a 404 page
+flowchart TD
+  home["/ (index.html)"]
+  home --> intro["#top — Intro (data-section=intro)"]
+  home --> edu["#education — Education"]
+  home --> sub["#subjects — Completed subjects"]
+  home --> proj["#projects — Projects"]
+  home --> act["#activities — Sport and interests"]
+  home --> plans["#plans — Plans"]
+  home --> con["#contact — Contact + Privacy"]
+  proj -.-> demo(["Gym Booking demo (external, HTTPS)"])
+  con -.-> gh(["github.com/Bektemissov (external, HTTPS)"])
+  e404["/404.html — any unknown address"] --> home

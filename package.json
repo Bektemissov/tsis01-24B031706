@@ -7,6 +7,9 @@
     "serve": "node tests/serve.js"
   },
   "devDependencies": {
-    "playwright": "1.52.0"
+    "marked": "^15.0.12",
+    "mermaid": "^11.17.2",
+    "playwright": "1.52.0",
+    "pptxgenjs": "^3.12.0"
   }
 }

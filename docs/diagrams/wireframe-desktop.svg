@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1060" font-family="Arial, sans-serif" font-size="13" fill="none" stroke="#333">
+  <title>Low-fidelity wireframe — desktop (1280 px)</title>
+  <rect x="1" y="1" width="898" height="1058" fill="#fff"/>
+  <text x="20" y="24" fill="#333" stroke="none" font-weight="bold">Desktop wireframe (≥ 900 px)</text>
+  <!-- bar -->
+  <rect x="20" y="36" width="860" height="44"/>
+  <rect x="32" y="46" width="30" height="24" fill="#ddd"/><text x="38" y="63" fill="#333" stroke="none">IB</text>
+  <text x="330" y="63" fill="#333" stroke="none">EDUCATION  SUBJECTS  PROJECTS  SPORT  PLANS  CONTACT</text>
+  <rect x="760" y="46" width="110" height="24"/><text x="770" y="63" fill="#333" stroke="none">KK | RU | EN</text>
+  <!-- hero -->
+  <rect x="20" y="90" width="860" height="270" stroke-dasharray="4 3"/>
+  <text x="40" y="118" fill="#333" stroke="none">— KBTU · INFORMATION SYSTEMS · 3RD YEAR</text>
+  <rect x="40" y="130" width="380" height="54" fill="#ddd"/><text x="50" y="164" fill="#333" stroke="none" font-size="22">FIRST NAME</text>
+  <rect x="40" y="190" width="480" height="54"/><text x="50" y="224" fill="#333" stroke="none" font-size="22">LAST NAME (outline)</text>
+  <line x1="40" y1="262" x2="560" y2="262"/><line x1="40" y1="276" x2="500" y2="276"/>
+  <rect x="40" y="290" width="130" height="30" fill="#ddd"/><text x="52" y="310" fill="#333" stroke="none">See projects →</text>
+  <rect x="180" y="290" width="130" height="30"/><text x="192" y="310" fill="#333" stroke="none">GitHub ↗</text>
+  <text x="40" y="350" fill="#333" stroke="none">[ 3 year ]   [ 6 subjects ]   [ 2 projects ]   [ 3 sports ]   ▚▚▚ checkered strip ▚▚▚</text>
+  <!-- section pattern -->
+  <g>
+    <rect x="20" y="380" width="250" height="120"/>
+    <text x="34" y="404" fill="#333" stroke="none">01 EDUCATION</text>
+    <text x="34" y="430" fill="#333" stroke="none" font-size="18">WHERE I STUDY</text>
+    <text x="34" y="480" fill="#777" stroke="none" font-size="11">(sticky label column)</text>
+    <rect x="290" y="380" width="590" height="120"/>
+    <circle cx="310" cy="404" r="5"/><line x1="310" y1="409" x2="310" y2="460"/><circle cx="310" cy="466" r="5"/>
+    <text x="326" y="408" fill="#333" stroke="none">NOW — KBTU, Information Systems, 3rd year</text>
+    <text x="326" y="470" fill="#333" stroke="none">BEFORE — School No. 54</text>
+  </g>
+  <rect x="20" y="515" width="250" height="140"/><text x="34" y="539" fill="#333" stroke="none">02 SUBJECTS</text>
+  <rect x="290" y="515" width="590" height="140"/>
+  <text x="306" y="540" fill="#333" stroke="none">.01  Subject name      one-line description</text>
+  <line x1="300" y1="550" x2="870" y2="550"/>
+  <text x="306" y="572" fill="#333" stroke="none">.02  Subject name      one-line description</text>
+  <line x1="300" y1="582" x2="870" y2="582"/><text x="306" y="604" fill="#333" stroke="none">… six rows</text>
+  <rect x="20" y="670" width="250" height="130"/><text x="34" y="694" fill="#333" stroke="none">03 PROJECTS</text>
+  <rect x="290" y="670" width="285" height="130"/><text x="304" y="694" fill="#333" stroke="none">● Online demo</text><text x="304" y="716" fill="#333" stroke="none">PROJECT NAME</text><text x="304" y="785" fill="#333" stroke="none">OPEN DEMO ↗</text>
+  <rect x="595" y="670" width="285" height="130"/><text x="609" y="694" fill="#333" stroke="none">○ Runs locally</text><text x="609" y="716" fill="#333" stroke="none">PROJECT NAME (no link)</text>
+  <rect x="20" y="815" width="250" height="90"/><text x="34" y="839" fill="#333" stroke="none">04 SPORT</text>
+  <rect x="290" y="815" width="330" height="90"/><text x="304" y="839" fill="#333" stroke="none">Achievements list [P] [P] [P] [★]</text>
+  <rect x="640" y="815" width="240" height="90"/><text x="654" y="839" fill="#333" stroke="none">Interests [chip] [chip] [chip]</text>
+  <rect x="20" y="920" width="250" height="60"/><text x="34" y="944" fill="#333" stroke="none">05 PLANS</text>
+  <rect x="290" y="920" width="590" height="60"/><text x="304" y="954" fill="#333" stroke="none">[01 step →]   [02 step →]   [03 step ⚑]</text>
+  <rect x="20" y="990" width="250" height="60"/><text x="34" y="1014" fill="#333" stroke="none">06 CONTACT</text>
+  <rect x="290" y="990" width="590" height="60"/><text x="304" y="1014" fill="#333" stroke="none">github.com/Bektemissov ↗   |   Privacy box</text>
+</svg>

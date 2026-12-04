@@ -1,0 +1,27 @@
+%% Component diagram (static site, no server code)
+flowchart LR
+  subgraph Host["InfinityFree host (HTTPS)"]
+    ht[".htaccess<br/>404, HTTPS redirect,<br/>CSP + headers, UTF-8"]
+    subgraph Pages
+      idx["index.html<br/>semantic sections,<br/>English fallback text"]
+      nf["404.html"]
+    end
+    css["css/style.css<br/>layout, theme, motion"]
+    subgraph Scripts["js/"]
+      dict["i18n.js<br/>window.I18N {kk, ru, en}"]
+      boot["boot.js<br/>early language choice"]
+      main["main.js<br/>switcher, menu,<br/>reveal, active section"]
+    end
+    fav["img/favicon.svg"]
+  end
+  idx --> css & dict & boot & main & fav
+  nf --> css & dict & boot & main
+  boot --> dict
+  main --> dict
+  main --> ls[("Browser localStorage<br/>'site-lang'")]
+  boot --> ls
+  subgraph Dev["Development only (not uploaded)"]
+    tests["tests/run-tests.js<br/>Playwright, 24 checks"]
+    srv["tests/serve.js<br/>local server"]
+  end
+  tests --> srv --> idx

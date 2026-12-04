@@ -1,0 +1,20 @@
+%% Sequence: visitor switches the language
+sequenceDiagram
+  actor V as Visitor
+  participant B as Browser
+  participant Boot as boot.js (in head)
+  participant Main as main.js
+  participant D as i18n.js (dictionary)
+  participant S as localStorage
+  V->>B: opens https://<site>/
+  B->>Boot: run before first paint
+  Boot->>S: read "site-lang" (may be blocked)
+  Boot-->>B: lang = ?lang | saved | browser | "en", set html lang
+  B->>Main: run after HTML is parsed (defer)
+  Main->>D: look up every data-i18n key
+  Main-->>B: set textContent, aria-labels, page title, meta description
+  V->>B: clicks RU (data-testid="lang-ru")
+  B->>Main: click event
+  Main->>D: read ru texts
+  Main-->>B: replace all texts, html lang=ru, aria-pressed
+  Main->>S: save "ru" (ignored if storage is blocked)

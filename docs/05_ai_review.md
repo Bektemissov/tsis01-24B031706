@@ -1,6 +1,6 @@
-# AI code review and refactoring
+# AI workflow and agentic review
 
-## How the review was done
+## Context given to the agent
 
 - **Date:** 5 Dec 2026, after the first deployment.
 - **Who:** the AI assistant (Claude desktop app, Code tab, model claude-opus-5-5) reviewed; the author decided.
@@ -13,18 +13,21 @@
   replied «Согласен с советами», i.e. he took the suggested decisions, including the alternative for R-05
   (remove new tabs instead of adding hidden text). Refactoring record: [ai/exchange-07.md](../ai/exchange-07.md).
 
-## Findings and decisions
+## Review findings
 
-| ID | Area | Finding | Evidence | Decision | What was done | Test |
-| --- | --- | --- | --- | --- | --- | --- |
-| R-01 | Accessibility (keyboard) | In the code the menu links come before the menu button, so after opening the mobile menu Tab went to the page behind it, never into the menu | 375 px, menu open, 9 × Tab: focus never reached a menu link | **Accepted** | `main.js`: opening the menu moves focus to the first link; Tab/Shift+Tab loop between the button and the links while the menu is open | T-31 |
-| R-02 | Reliability (hosting) | The host sends CSS and JS with `Cache-Control: max-age=2592000` (30 days) but HTML without cache, so after an update a visitor could get new HTML with an old `i18n.js` | Live response headers | **Accepted** | All CSS/JS links in both HTML files now end with `?v=2`; the rule "raise `?v=N` when CSS/JS change" is in AGENTS.md and 06_deployment.md | T-32 |
-| R-03 | Accessibility (WCAG 2.5.3 Label in Name) | Buttons show «KK / RU / EN» but were named «Қазақша / Русский / English»; voice control users saying "click KK" would not find them | Chromium accessibility tree | **Accepted** | Names are now «KK — Қазақша», «RU — Русский», «EN — English» on both pages | T-33 |
-| R-04 | Accessibility (reduced motion) | The reduced-motion rule made animations very short but kept the green "online" dot repeating forever | Reduced motion on: `animation-iteration-count: infinite`, state `running` | **Accepted** | `animation-iteration-count: 1 !important` added to the reduced-motion rule in `style.css` | T-34 |
-| R-05 | Accessibility (new tabs) | Three links opened a new tab (`target="_blank"`) without telling screen reader users (the ↗ arrow is hidden from them) | Code | **Corrected** | The AI's first proposal was to add hidden text «(opens in a new tab)» in three languages (6 new dictionary keys). Taken instead: remove `target="_blank"` (and the then useless `rel="noopener"`), so links open in the same tab and no warning is needed. Simpler, no new text to translate | T-35 |
-| R-06 | Accessibility (Safari) | Lists with `list-style: none` may lose list semantics in Safari + VoiceOver | Not observed — known WebKit behaviour | **Accepted** | `role="list"` added to the 6 lists without bullets (menu, education, subjects, achievements, interests, plans). Still to check with VoiceOver | T-36 |
-| R-07 | Accessibility (failure case) | If `main.js` fails to load, `<html lang>` is already `kk`/`ru` while the text stays English | Code | **Rejected** | Very rare (needs `main.js` to fail while the HTML loads); in that case the missing translation is the real problem, the wrong `lang` is minor. Not worth extra code | — |
-| R-08 | Security | No `Strict-Transport-Security` (HSTS) header | Live headers: no HSTS; http → https redirect works | **Rejected** | The whole `.app` top-level domain is on the HSTS preload list built into browsers, so `bektemissov.freedev.app` is always opened over HTTPS anyway; `.htaccess` also redirects http → https. The header would add nothing | — |
+| ID | Suggestion | Decision | Reason | Evidence (commit, file, test) |
+| --- | --- | --- | --- | --- |
+| R-01 | Mobile menu: after opening it, Tab went to the page behind the menu (menu links come before the button in the code). Move focus into the menu and keep Tab inside it | accepted | Keyboard users could not use the open menu; confirmed in Chromium (375 px, 9 × Tab never reached a menu link) | b906fab, `src/js/main.js`, T-31 |
+| R-02 | The host caches CSS and JS for 30 days (`Cache-Control: max-age=2592000`) but not HTML; add a version `?v=N` to CSS/JS links | accepted | After an update a visitor could get new HTML with an old `i18n.js`; confirmed in the live response headers | b906fab, `src/index.html`, `src/404.html`, T-32 |
+| R-03 | Language buttons show «KK / RU / EN» but were named «Қазақша / Русский / English»; start the name with the visible text (WCAG 2.5.3) | accepted | Voice control users saying "click KK" would not find the button; confirmed in the Chromium accessibility tree | b906fab, `src/index.html`, `src/404.html`, T-33 |
+| R-04 | With reduced motion the green "online" dot kept repeating forever; add `animation-iteration-count: 1` to the reduced-motion rule | accepted | Confirmed in Chromium with reduced motion: `infinite`, state `running` | b906fab, `src/css/style.css`, T-34 |
+| R-05 | Three links open a new tab without telling screen reader users; add hidden text «(opens in a new tab)» in three languages | corrected | Problem accepted, fix changed by the author: links now open in the same tab (removed `target="_blank"`), so no warning and no new dictionary keys are needed | b906fab, `src/index.html`, T-35 |
+| R-06 | Lists with `list-style: none` may lose list semantics in Safari + VoiceOver; add `role="list"` | accepted | Known WebKit behaviour, safe one-attribute fix; not observed — VoiceOver was not run | b906fab, `src/index.html`, T-36 |
+| R-07 | If `main.js` fails to load, `<html lang>` is already `kk`/`ru` while the text stays English; set `lang` only after translating | rejected | Very rare (needs `main.js` to fail while the HTML loads); then the missing translation is the real problem, the wrong `lang` is minor | `src/js/boot.js` (unchanged) |
+| R-08 | Add a `Strict-Transport-Security` (HSTS) header | rejected | The whole `.app` top-level domain is on the HSTS preload list built into browsers, so the site is always opened over HTTPS; `.htaccess` also redirects http → https (checked on the live site) | `src/.htaccess` (unchanged), live headers in `docs/06_deployment.md` |
+
+Details of each finding (how it was found and checked, and what exactly was changed) are in
+[ai/exchange-06.md](../ai/exchange-06.md) (review) and [ai/exchange-07.md](../ai/exchange-07.md) (refactoring).
 
 **Totals:** 5 accepted (R-01, R-02, R-03, R-04, R-06), 1 corrected (R-05), 2 rejected (R-07, R-08).
 

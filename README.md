@@ -27,11 +27,13 @@ Nothing needs to be built. The folder `src/` is the website exactly as uploaded 
 ```bash
 npm install          # development tools only (Playwright, Mermaid, marked, PptxGenJS)
 npm run serve        # http://127.0.0.1:8080/
-npm test             # 27 automated checks, log in docs/evidence/test-output.txt
+npm test             # 33 automated checks, log in docs/evidence/test-output.txt
 node tools/render-diagrams.js   # docs/diagrams/*.mmd -> PNG
+node tools/build-submission.js  # submission/ files (PDF report, AI evidence, texts, presentation)
 ```
 
-To change a text: edit `src/js/i18n.js` (all three languages), run `npm test`, upload the changed file.
+To change a text: edit `src/js/i18n.js` (all three languages), raise `?v=N` on the CSS/JS links in both HTML files
+(the host caches CSS and JS for 30 days), run `npm test`, upload the changed files (see `docs/06_deployment.md`).
 
 ## Repository map
 

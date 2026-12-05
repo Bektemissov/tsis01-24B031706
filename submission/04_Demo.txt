@@ -1,0 +1,17 @@
+TSIS #01 — demo
+Student: Iskander Bektemissov (24B031706), group Tuesday 13-16
+
+Public URL (HTTPS): https://bektemissov.freedev.app
+Languages: Kazakh (?lang=kk), Russian (?lang=ru), English (?lang=en) — buttons KK / RU / EN at the top
+Custom 404 page example: https://bektemissov.freedev.app/no-such-page
+Final commit: the commit tagged v1.0
+Repository: https://github.com/Bektemissov/tsis01-24B031706
+Launch date: 5 Dec 2026 (first upload); review fixes uploaded on 5 Dec 2026 (?v=2)
+
+Test credentials: none — the site has no login.
+
+Known limitations
+- Kazakh and Russian text is applied by JavaScript; without JavaScript the site is in English only.
+- Automated tests run in Chromium only; Safari was checked by hand.
+- Free InfinityFree hosting may show its own browser check on the first visit and has no uptime guarantee.
+- Kazakh and Russian translations were not proofread by a second native speaker.

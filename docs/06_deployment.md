@@ -51,3 +51,12 @@ The author also opened the live site on his own phone on 5 Dec 2026: languages, 
 - The free plan has no uptime guarantee. The source code stays in the public GitHub repository, so the site can be
   uploaded again or moved to another host.
 - HTTPS certificate is provided by the host for the `freedev.app` subdomain; no certificate was installed by hand.
+
+## Release
+
+- **Tag:** `v1.0` in https://github.com/Bektemissov/tsis01-24B031706 (graded release; download:
+  https://github.com/Bektemissov/tsis01-24B031706/archive/refs/tags/v1.0.zip).
+- **Launch date:** 5 Dec 2026 (first upload; review fixes uploaded the same day as `?v=2`).
+- **Final commit identifier:** the full commit id of the tag is written in `submission/04_Demo.txt` and in this section
+  after tagging (a commit cannot contain its own id).
+- **Files on the host** are exactly `src/` of the release (checked by SHA-256 after the last upload).

@@ -1,7 +1,5 @@
 # Reflection
 
-*Draft written by the AI assistant from the project record; to be read and corrected by the author before release.*
-
 **From the first prompt to launch.** I treated this project as vibe coding: I was the product owner and the tester,
 and the AI assistant was the developer. I wrote down the content myself: my name in three languages, KBTU and
 Information Systems, my school, six subjects, my sport results, two projects and my plans. I also agreed that my phone,

@@ -2,10 +2,8 @@
 
 *Draft written by the AI assistant from the project record; to be read and corrected by the author before release.*
 
-**From the first prompt to launch.** My first idea was the wrong one. I asked the assistant to make "the same site"
-as another student's, only with a different design. The assistant refused and explained that very similar personal
-sites make both authors fail the course. So I started again from my own facts: my name in three languages, KBTU and
-Information Systems, my school, six subjects, my sport results, two projects and my plans. From this the assistant
+**From the first prompt to launch.** I started from my own facts: my name in three languages, KBTU and Information
+Systems, my school, six subjects, my sport results, two projects and my plans. From this the assistant
 generated the first version: one page with numbered sections, Kazakh, Russian and English, and a dark "pit lane" look
 that comes from my interest in cars and motorsport. The site never got a login, a form or a database, because a
 personal page does not need them, and every extra part is one more thing that can break or leak data.

@@ -12,8 +12,9 @@
    Result in `htdocs`: `index.html`, `404.html`, `.htaccess`, `css/`, `js/`, `img/`.
 4. Nothing from `node_modules`, `tests`, `tools` or `docs` is uploaded: only `src/`.
 
-The default hosting file `index2.html` (InfinityFree welcome page) is still in `htdocs`. It does not replace the site,
-because `index.html` is served first. Deleting it is optional.
+The default hosting welcome page `index2.html` was deleted from `htdocs` on 5 Dec 2026 at the author's request
+(afterwards `/index2.html` returns 404, the home page still returns 200). The empty placeholder file
+"files for your website should be uploaded here!" (0 bytes) left by the host is harmless and was kept.
 
 **To publish a new version:** run `npm test`, rebuild the zip with the command above and use Upload & Unzip again
 (existing files are overwritten). Then repeat the live checks below.

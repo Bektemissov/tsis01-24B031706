@@ -21,7 +21,7 @@ const REPO = sub.repo_url;
 const TAG = sub.release_tag;
 // The release commit is passed in after tagging (RELEASE_SHA); before that the tag name is used.
 const SHA = process.env.RELEASE_SHA || "";
-const commitLine = SHA ? `${SHA} (tag ${TAG})` : `the commit tagged ${TAG}`;
+const commitLine = SHA ? `${SHA} (tag ${TAG})` : `tag ${TAG} (the full 40-character commit SHA is given in the submission form)`;
 const today = "5 Dec 2026";
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -147,7 +147,7 @@ async function buildReport() {
     ["05_ai_review.md", "T7 AI workflow and agentic code review"],
     ["06_deployment.md", "T8 Deployment and launch evidence"],
     ["07_reflection.md", "T8 Reflection"],
-    ["08_checkpoints.md", "Teacher supervision checkpoints"],
+    ["08_checkpoints.md", "Supervision checkpoints"],
   ];
   const toc = `<h2>Contents</h2><ol class="toc">${parts.map(([f, t]) => `<li>${esc(t)} — <code>docs/${f}</code></li>`).join("")}
     <li>Appendix A — requirements.csv (requirements, stories, acceptance criteria)</li>
@@ -195,16 +195,15 @@ async function buildAiEvidence() {
 
 function buildTexts() {
   const lim = sub.known_limitations.map((l) => `- ${l}`).join("\n");
+  // 02_Source.txt and 04_Demo.txt start with the exact lines of the course template.
   fs.writeFileSync(path.join(OUT, "02_Source.txt"),
-`TSIS #01 — source code
-Student: ${sub.full_name} (${sub.student_id}), group ${sub.group}
+`Repository: ${REPO}
+Vibe platform project: none — the work was done in the Claude desktop app (Code tab) on a local computer, which has no project link
 
-Repository (public): ${REPO}
-Release: ${commitLine}
-Download of the release: ${REPO}/archive/refs/tags/${TAG}.zip
-Vibe coding platform: ${sub.vibe_platform}
-Vibe coding project link: none — the work was done in the Claude desktop app (Code tab) on a local computer;
-  the complete prompts and responses are in ai/exchange-01.md ... ai/exchange-07.md and in 03_AI_Evidence.pdf.
+Vibe platform: ${sub.vibe_platform}
+Complete prompts and responses: ai/exchange-01.md ... ai/exchange-07.md in the repository and 03_AI_Evidence.pdf
+Release: tag ${TAG} — ${REPO}/tree/${TAG}
+Student: ${sub.full_name} (${sub.student_id}), group ${sub.group}
 
 What is where
 - src/        the website exactly as uploaded to htdocs (index.html, 404.html, .htaccess, css/, js/, img/)
@@ -218,23 +217,12 @@ How to run
   npm install        (development tools only)
   npm run serve      (local preview, http://127.0.0.1:8080/)
   npm test           (33 automated checks)
-
-License: code MIT (LICENSE); sources and third-party tools listed in LICENSES.md.
 `);
   fs.writeFileSync(path.join(OUT, "04_Demo.txt"),
-`TSIS #01 — demo
-Student: ${sub.full_name} (${sub.student_id}), group ${sub.group}
-
-Public URL (HTTPS): ${SITE}
-Languages: Kazakh (?lang=kk), Russian (?lang=ru), English (?lang=en) — buttons KK / RU / EN at the top
-Custom 404 page example: ${SITE}/no-such-page
-Final commit: ${commitLine}
-Repository: ${REPO}
-Launch date: 5 Dec 2026 (first upload); review fixes uploaded on 5 Dec 2026 (?v=2)
-
-Test credentials: none — the site has no login.
-
-Known limitations
+`URL: ${SITE}
+Commit: ${TAG}
+Test credentials: not required (the site has no login)
+Known limitations:
 ${lim}
 `);
 }

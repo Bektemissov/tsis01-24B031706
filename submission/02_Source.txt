@@ -1,12 +1,10 @@
-TSIS #01 — source code
-Student: Iskander Bektemissov (24B031706), group Tuesday 13-16
+Repository: https://github.com/Bektemissov/tsis01-24B031706
+Vibe platform project: none — the work was done in the Claude desktop app (Code tab) on a local computer, which has no project link
 
-Repository (public): https://github.com/Bektemissov/tsis01-24B031706
-Release: 53a1a1bd38617c65f65be85fc1fbeac7006650f1 (tag v1.0)
-Download of the release: https://github.com/Bektemissov/tsis01-24B031706/archive/refs/tags/v1.0.zip
-Vibe coding platform: Claude (Anthropic) — Claude desktop app, Code tab (agent mode), model claude-opus-5-5
-Vibe coding project link: none — the work was done in the Claude desktop app (Code tab) on a local computer;
-  the complete prompts and responses are in ai/exchange-01.md ... ai/exchange-07.md and in 03_AI_Evidence.pdf.
+Vibe platform: Claude (Anthropic) — Claude desktop app, Code tab (agent mode), model claude-opus-5-5
+Complete prompts and responses: ai/exchange-01.md ... ai/exchange-07.md in the repository and 03_AI_Evidence.pdf
+Release: tag v1.0 — https://github.com/Bektemissov/tsis01-24B031706/tree/v1.0
+Student: Iskander Bektemissov (24B031706), group Tue, 13 - 16
 
 What is where
 - src/        the website exactly as uploaded to htdocs (index.html, 404.html, .htaccess, css/, js/, img/)
@@ -20,5 +18,3 @@ How to run
   npm install        (development tools only)
   npm run serve      (local preview, http://127.0.0.1:8080/)
   npm test           (33 automated checks)
-
-License: code MIT (LICENSE); sources and third-party tools listed in LICENSES.md.

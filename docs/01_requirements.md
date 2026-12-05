@@ -125,4 +125,4 @@ The full Given / When / Then text of AC-01 … AC-16 is in [requirements.csv](re
 **Iteration 1 (5 Dec 2026, night):** content collected, first version generated, Safari defect fixed, design approved by the author ("no changes").
 **Iteration 2 (5–6 Dec 2026):** tests, documents, review, deployment, submission files.
 
-What changed after supervision checkpoints is recorded in [08_checkpoints.md](08_checkpoints.md).
+No teacher supervision checkpoint took place, so nothing changed because of teacher feedback; see [08_checkpoints.md](08_checkpoints.md).

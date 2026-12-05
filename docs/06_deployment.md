@@ -36,7 +36,7 @@ Screenshots of the live site: [desktop KK](evidence/live-desktop-kk.jpg), [deskt
 [desktop EN](evidence/live-desktop-en.jpg), [phone KK](evidence/live-mobile-kk.png), [phone RU](evidence/live-mobile-ru.png),
 [phone EN](evidence/live-mobile-en.png), [phone menu open RU](evidence/live-mobile-menu-ru.png).
 
-Not checked yet: the site on the author's real phone (T-30 in [04_testing.md](04_testing.md)).
+The author also opened the live site on his own phone on 5 Dec 2026: languages, menu and name were fine (T-30 in [04_testing.md](04_testing.md)).
 
 ## Hosting notes and limits
 

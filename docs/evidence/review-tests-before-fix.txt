@@ -1,0 +1,17 @@
+New review tests (T-31 ... T-36) run against the code BEFORE the review fixes (git stash of src/), 5 Dec 2026:
+
+FAIL  T-31  R-01: with the mobile menu open, Tab moves through the menu links and back to the menu button
+        -> focus order: ,#projects,https://github.com/Bektemissov,https://gym-booking-system-rzzh.onrender.com/,https://github.com/Bektemissov,#top,
+FAIL  T-32  R-02: CSS and JS links carry a version (?v=) so the host's 30-day cache cannot serve old files
+        -> index.html: no version on css/style.css,js/i18n.js,js/boot.js,js/main.js
+FAIL  T-33  R-03: the accessible name of each language button starts with its visible text (WCAG 2.5.3)
+        -> /: name does not start with visible text: KK,RU,EN
+FAIL  T-34  R-04: with reduced motion, no animation keeps repeating (the live dot stops)
+        -> {"iter":"infinite","running":1}
+FAIL  T-35  R-05: links do not open new tabs (no target=_blank)
+        -> index.html has target=_blank
+FAIL  T-36  R-06: every list with hidden bullets keeps list semantics (role=list) for Safari VoiceOver
+        -> lists without role=list: nav,track,rows,podium,chips,route
+Total: 33, passed: 27, failed: 6
+
+After the fixes: 33 passed, 0 failed (see test-output.txt).

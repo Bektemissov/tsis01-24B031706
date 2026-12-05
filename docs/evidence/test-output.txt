@@ -1,4 +1,4 @@
-TSIS #01 automated checks — 2026-12-04T20:15:50.008Z
+TSIS #01 automated checks — 2026-12-05T05:43:00.062Z
 Browser: Chromium (Playwright 1.52.0), node v22.23.3
 
 PASS  T-01  Every menu link points to an existing section
@@ -28,5 +28,11 @@ PASS  T-24  Kazakh letters (ә ғ қ ң ө ұ ү і) are in the text and rendere
 PASS  T-25  Subjects: six subjects, each with a name and a description, in all three languages
 PASS  T-26  Privacy: statement shown in all languages; no forms, no cookies, nothing stored except the language
 PASS  T-27  Sport and plans: four achievements, three interests and three plans are shown
+PASS  T-31  R-01: with the mobile menu open, Tab moves through the menu links and back to the menu button
+PASS  T-32  R-02: CSS and JS links carry a version (?v=) so the host's 30-day cache cannot serve old files
+PASS  T-33  R-03: the accessible name of each language button starts with its visible text (WCAG 2.5.3)
+PASS  T-34  R-04: with reduced motion, no animation keeps repeating (the live dot stops)
+PASS  T-35  R-05: links do not open new tabs (no target=_blank)
+PASS  T-36  R-06: every list with hidden bullets keeps list semantics (role=list) for Safari VoiceOver
 
-Total: 27, passed: 27, failed: 0
+Total: 33, passed: 33, failed: 0

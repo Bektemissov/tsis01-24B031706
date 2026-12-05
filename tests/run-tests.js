@@ -372,6 +372,68 @@ async function main() {
     await p.context().close();
   });
 
+  // ---- checks added after the AI code review (findings R-01 ... R-06, see docs/05_ai_review.md) ----
+  await test("T-31", "R-01: with the mobile menu open, Tab moves through the menu links and back to the menu button", async () => {
+    const p = await page({ viewport: { width: 375, height: 812 } });
+    await p.goto(BASE + "/?lang=en");
+    await p.click('[data-testid="menu"]');
+    const seen = [await p.evaluate(() => document.activeElement.getAttribute("href"))];
+    for (let i = 0; i < 6; i++) { await p.keyboard.press("Tab"); seen.push(await p.evaluate(() => document.activeElement.getAttribute("href") || document.activeElement.dataset.testid)); }
+    const want = ["#education", "#subjects", "#projects", "#activities", "#plans", "#contact", "menu"];
+    assert(JSON.stringify(seen) === JSON.stringify(want), "focus order: " + seen);
+    await p.keyboard.press("Shift+Tab");
+    assert((await p.evaluate(() => document.activeElement.getAttribute("href"))) === "#contact", "Shift+Tab from button did not go to the last link");
+    await p.context().close();
+  });
+
+  await test("T-32", "R-02: CSS and JS links carry a version (?v=) so the host's 30-day cache cannot serve old files", async () => {
+    for (const f of ["index.html", "404.html"]) {
+      const html = fs.readFileSync(path.join(ROOT, f), "utf8");
+      const refs = [...html.matchAll(/(?:href|src)="([^"]+\.(?:css|js)[^"]*)"/g)].map((m) => m[1]);
+      assert(refs.length === 4, `${f}: expected 4 CSS/JS links, got ${refs.length}`);
+      const bad = refs.filter((r) => !/\?v=\d+$/.test(r));
+      assert(bad.length === 0, `${f}: no version on ${bad}`);
+      assert(new Set(refs.map((r) => r.split("?v=")[1])).size === 1, `${f}: different versions ${refs}`);
+    }
+  });
+
+  await test("T-33", "R-03: the accessible name of each language button starts with its visible text (WCAG 2.5.3)", async () => {
+    const p = await page();
+    for (const f of ["/", "/404.html"]) {
+      await p.goto(BASE + f);
+      const bad = await p.$$eval("[data-lang]", (bs) => bs.filter((b) => !b.getAttribute("aria-label").startsWith(b.textContent.trim())).map((b) => b.textContent));
+      assert(bad.length === 0, `${f}: name does not start with visible text: ${bad}`);
+    }
+    await p.context().close();
+  });
+
+  await test("T-34", "R-04: with reduced motion, no animation keeps repeating (the live dot stops)", async () => {
+    const p = await page({ reducedMotion: "reduce" });
+    await p.goto(BASE + "/");
+    await p.waitForTimeout(300);
+    const r = await p.evaluate(() => ({
+      iter: getComputedStyle(document.querySelector(".dot--live")).animationIterationCount,
+      running: document.getAnimations().filter((a) => a.playState === "running").length,
+    }));
+    assert(r.iter === "1" && r.running === 0, JSON.stringify(r));
+    await p.context().close();
+  });
+
+  await test("T-35", "R-05: links do not open new tabs (no target=_blank)", async () => {
+    for (const f of ["index.html", "404.html"]) {
+      const html = fs.readFileSync(path.join(ROOT, f), "utf8");
+      assert(!/target="_blank"/.test(html), f + " has target=_blank");
+    }
+  });
+
+  await test("T-36", "R-06: every list with hidden bullets keeps list semantics (role=list) for Safari VoiceOver", async () => {
+    const p = await page();
+    await p.goto(BASE + "/");
+    const bad = await p.$$eval("ul, ol", (ls) => ls.filter((l) => getComputedStyle(l).listStyleType === "none" && l.getAttribute("role") !== "list").map((l) => l.className || l.parentElement.className));
+    assert(bad.length === 0, "lists without role=list: " + bad);
+    await p.context().close();
+  });
+
   await browser.close();
   server.close();
 

@@ -28,3 +28,9 @@ T-26,AC-12,privacy,"Read privacy block in 3 languages; check forms, inputs, cook
 T-27,AC-16,content,"Open ?lang=ru; count achievements, interests, plans","4 achievements, 3 interests, 3 plans incl. master's",As expected,PASS,2026-12-05,docs/evidence/test-output.txt,
 T-28,AC-06,compatibility,"Manual, by the author: open the site in Safari on a MacBook (desktop width)",Full name visible,First check: bottom of the name cut off (DF-01). After the fix and a hard reload: the name is fully visible,PASS,2026-12-05,docs/evidence/df01-safari-name-cut.png,DF-01
 T-30,AC-09,compatibility,"Manual, by the author: open the live site on his own phone; switch KK, RU, EN; open and close the menu","Text changes in all three languages; menu opens and closes; name fully visible","Author: «Да, всё ок»",PASS,2026-12-05,author's message in the AI conversation,
+T-31,AC-09,accessibility,"375 px: open the menu, press Tab 6 times, then Shift+Tab","Focus: Education ... Contact, then the menu button; Shift+Tab from the button goes to Contact",As expected,PASS,2026-12-05,docs/evidence/test-output.txt,R-01
+T-32,AC-01,reliability,"Read index.html and 404.html; list CSS/JS links","All 4 links end with the same ?v=N",As expected,PASS,2026-12-05,docs/evidence/test-output.txt,R-02
+T-33,AC-10,accessibility,"On / and /404.html compare each language button's aria-label with its visible text","Name starts with KK / RU / EN",As expected,PASS,2026-12-05,docs/evidence/test-output.txt,R-03
+T-34,AC-11,accessibility,"Reduced motion on; read the live dot animation and count running animations","Iteration count 1; 0 running animations",As expected,PASS,2026-12-05,docs/evidence/test-output.txt,R-04
+T-35,AC-05,accessibility,"Search both HTML files for target=_blank","Not found",As expected,PASS,2026-12-05,docs/evidence/test-output.txt,R-05
+T-36,AC-10,accessibility,"Find ul/ol with list-style none","All have role=list",As expected,PASS,2026-12-05,docs/evidence/test-output.txt,R-06

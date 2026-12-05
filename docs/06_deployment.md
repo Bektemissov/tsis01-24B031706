@@ -16,8 +16,14 @@ The default hosting welcome page `index2.html` was deleted from `htdocs` on 5 De
 (afterwards `/index2.html` returns 404, the home page still returns 200). The empty placeholder file
 "files for your website should be uploaded here!" (0 bytes) left by the host is harmless and was kept.
 
-**To publish a new version:** run `npm test`, rebuild the zip with the command above and use Upload & Unzip again
+**To publish a new version:** if a CSS or JS file changed, raise `?v=N` in `index.html` and `404.html` (the host caches
+CSS and JS for 30 days, finding R-02), run `npm test`, rebuild the zip with the command above and use Upload & Unzip again
 (existing files are overwritten). Then repeat the live checks below.
+
+**Update of 5 Dec 2026 (after the AI code review, version `?v=2`).** Uploaded the same way. Check on the live site with
+Playwright: all 7 files are byte-for-byte the same as in `src/` (SHA-256 compared); with the mobile menu open Tab goes
+Education → … → Contact → menu button; language buttons are named «KK — Қазақша», «RU — Русский», «EN — English»;
+no `target="_blank"`; 0 running animations with reduced motion; 6 lists with `role="list"`; CSS/JS load as `?v=2`.
 
 ## Live checks (5 Dec 2026)
 

@@ -5,10 +5,10 @@ Every AC-01 … AC-16 appears there at least once.
 
 ## Automated checks
 
-`npm test` runs [tests/run-tests.js](../tests/run-tests.js): **27 checks** in Chromium through Playwright 1.52,
+`npm test` runs [tests/run-tests.js](../tests/run-tests.js): **33 checks** in Chromium through Playwright 1.52,
 against a local copy of `src/` served by [tests/serve.js](../tests/serve.js) (unknown paths get `404.html` with status 404, like the host).
 
-Last run: **5 Dec 2026 — 27 passed, 0 failed.** Full log: [evidence/test-output.txt](evidence/test-output.txt).
+Last run: **5 Dec 2026 — 33 passed, 0 failed.** Full log: [evidence/test-output.txt](evidence/test-output.txt).
 
 | Area | Tests |
 | --- | --- |
@@ -23,6 +23,7 @@ Last run: **5 Dec 2026 — 27 passed, 0 failed.** Full log: [evidence/test-outpu
 | Course markers, meta tags | T-20 |
 | Required content: education, subjects, privacy, sport, plans | T-21, T-25 – T-27 |
 | Size and external requests | T-22 |
+| Fixes from the AI code review (R-01 … R-06): keyboard focus in the mobile menu, file versions against the host cache, language button names, reduced motion, no new tabs, list semantics | T-31 – T-36 |
 
 **Do the tests catch real problems? (mutation check, 5 Dec 2026).** A copy of the site was broken on purpose in three ways
 at once, the tests were run, and the site was restored (checked with `diff`):
@@ -34,6 +35,10 @@ at once, the tests were run, and the site was restored (checked with `diff`):
 | Made the grey text colour too dark (`--muted: #4a4d52`) | T-13 FAIL (contrast 2.0–2.3) |
 
 Log: [evidence/mutation-check.txt](evidence/mutation-check.txt). 3 of 3 breaks were caught.
+
+**Review tests against the old code.** T-31 … T-36 were also run against the code from before the review fixes:
+all 6 failed there and pass now, so they really check the fixes. Log: [evidence/review-tests-before-fix.txt](evidence/review-tests-before-fix.txt).
+The review and the decisions are in [05_ai_review.md](05_ai_review.md).
 
 **Not automated:** Safari / WebKit (WebKit is not installed for Playwright on this computer, so Safari is checked by hand — T-28),
 and the live site (checked after upload, see [06_deployment.md](06_deployment.md)).

@@ -68,8 +68,27 @@
     root.classList.toggle("menu-open", open);
     syncBurgerLabel();
   }
+  /* The menu links come before the button in the page, so Tab from the button
+     would leave the open menu. Keep focus in the loop: button -> links -> button. */
+  function menuLinks() { return Array.prototype.slice.call(nav.querySelectorAll("a")); }
+  function trapTab(e) {
+    if (e.key !== "Tab" || !isOpen()) return;
+    var list = menuLinks();
+    if (!list.length) return;
+    var first = list[0], last = list[list.length - 1], el = document.activeElement;
+    var next = null;
+    if (el === burger) next = e.shiftKey ? last : first;
+    else if (el === last && !e.shiftKey) next = burger;
+    else if (el === first && e.shiftKey) next = burger;
+    if (next) { e.preventDefault(); next.focus(); }
+  }
   if (burger && nav) {
-    burger.addEventListener("click", function () { setMenu(!isOpen()); });
+    burger.addEventListener("click", function () {
+      var open = !isOpen();
+      setMenu(open);
+      if (open && menuLinks().length) menuLinks()[0].focus();
+    });
+    document.addEventListener("keydown", trapTab);
     nav.addEventListener("click", function (e) {
       if (e.target.closest("a")) setMenu(false);
     });

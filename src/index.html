@@ -8,10 +8,10 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0d0e10">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/i18n.js"></script>
-  <script src="js/boot.js"></script>
-  <script src="js/main.js" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <script src="js/i18n.js?v=2"></script>
+  <script src="js/boot.js?v=2"></script>
+  <script src="js/main.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -23,7 +23,7 @@
       </a>
 
       <nav class="nav" id="site-nav" aria-label="Main navigation" data-i18n-aria="nav.label">
-        <ul>
+        <ul role="list">
           <li><a href="#education" data-i18n="nav.education">Education</a></li>
           <li><a href="#subjects" data-i18n="nav.subjects">Subjects</a></li>
           <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
@@ -34,9 +34,9 @@
       </nav>
 
       <div class="langs" role="group" aria-label="Choose language" data-i18n-aria="lang.label">
-        <button type="button" class="langs__btn" data-lang="kk" data-testid="lang-kk" lang="kk" aria-label="Қазақша" aria-pressed="false">KK</button>
-        <button type="button" class="langs__btn" data-lang="ru" data-testid="lang-ru" lang="ru" aria-label="Русский" aria-pressed="false">RU</button>
-        <button type="button" class="langs__btn" data-lang="en" data-testid="lang-en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+        <button type="button" class="langs__btn" data-lang="kk" data-testid="lang-kk" lang="kk" aria-label="KK — Қазақша" aria-pressed="false">KK</button>
+        <button type="button" class="langs__btn" data-lang="ru" data-testid="lang-ru" lang="ru" aria-label="RU — Русский" aria-pressed="false">RU</button>
+        <button type="button" class="langs__btn" data-lang="en" data-testid="lang-en" lang="en" aria-label="EN — English" aria-pressed="true">EN</button>
       </div>
 
       <button type="button" class="burger" data-testid="menu" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
@@ -59,7 +59,7 @@
         <p class="hero__lead" data-i18n="hero.lead">I am a third-year Information Systems student at KBTU. I build web projects, and outside of study I do sport and follow cars and automotive engineering.</p>
         <div class="hero__actions">
           <a class="btn btn--solid" href="#projects"><span data-i18n="hero.cta">See projects</span> <span aria-hidden="true">→</span></a>
-          <a class="btn btn--ghost" href="https://github.com/Bektemissov" rel="noopener" target="_blank"><span data-i18n="hero.github">GitHub profile</span> <span aria-hidden="true">↗</span></a>
+          <a class="btn btn--ghost" href="https://github.com/Bektemissov"><span data-i18n="hero.github">GitHub profile</span> <span aria-hidden="true">↗</span></a>
         </div>
 
         <dl class="dash">
@@ -78,7 +78,7 @@
         <p class="sec__num mono"><span>01</span> <span data-i18n="edu.label">Education</span></p>
         <h2 class="sec__title" id="edu-title" data-i18n="edu.title">Where I study</h2>
       </header>
-      <ol class="track">
+      <ol class="track" role="list">
         <li class="track__stop reveal">
           <p class="track__when mono" data-i18n="edu.now">Now</p>
           <h3 class="track__what" data-i18n="edu.kbtu">Kazakh-British Technical University (KBTU)</h3>
@@ -98,7 +98,7 @@
         <p class="sec__num mono"><span>02</span> <span data-i18n="sub.label">Subjects</span></p>
         <h2 class="sec__title" id="sub-title" data-i18n="sub.title">Completed subjects</h2>
       </header>
-      <ul class="rows">
+      <ul class="rows" role="list">
         <li class="row reveal"><span class="row__i mono" aria-hidden="true">.01</span><h3 class="row__name" data-i18n="sub.la">Linear Algebra</h3><p class="row__text" data-i18n="sub.la.text">Vectors, matrices, systems of linear equations and linear transformations.</p></li>
         <li class="row reveal"><span class="row__i mono" aria-hidden="true">.02</span><h3 class="row__name" data-i18n="sub.ns">Network and Security</h3><p class="row__text" data-i18n="sub.ns.text">How computer networks work and the basics of protecting them.</p></li>
         <li class="row reveal"><span class="row__i mono" aria-hidden="true">.03</span><h3 class="row__name" data-i18n="sub.3d">3D Modeling</h3><p class="row__text" data-i18n="sub.3d.text">Building three-dimensional models of objects.</p></li>
@@ -120,7 +120,7 @@
           <h3 class="proj__name" data-i18n="proj.gym">Gym Booking System</h3>
           <p data-i18n="proj.gym.text">A web application for booking classes at a gym.</p>
           <p class="proj__note" data-i18n="proj.gym.note">Opens on the sign-in page of the demo.</p>
-          <a class="proj__link" href="https://gym-booking-system-rzzh.onrender.com/" rel="noopener" target="_blank"><span data-i18n="proj.gym.link">Open demo</span> <span aria-hidden="true">↗</span></a>
+          <a class="proj__link" href="https://gym-booking-system-rzzh.onrender.com/"><span data-i18n="proj.gym.link">Open demo</span> <span aria-hidden="true">↗</span></a>
         </article>
         <article class="proj reveal">
           <p class="proj__status mono"><span class="dot" aria-hidden="true"></span><span data-i18n="proj.lf.status">Runs locally</span></p>
@@ -140,7 +140,7 @@
       <div class="split">
         <div class="reveal">
           <h3 class="split__head mono" data-i18n="act.ach">Achievements</h3>
-          <ul class="podium">
+          <ul class="podium" role="list">
             <li><span class="podium__tag mono" aria-hidden="true">P</span><span data-i18n="act.swim">Prize places in swimming competitions</span></li>
             <li><span class="podium__tag mono" aria-hidden="true">P</span><span data-i18n="act.mma">Prize places in MMA</span></li>
             <li><span class="podium__tag mono" aria-hidden="true">P</span><span data-i18n="act.tri">Prize places in triathlon</span></li>
@@ -149,7 +149,7 @@
         </div>
         <div class="reveal">
           <h3 class="split__head mono" data-i18n="act.int">Interests</h3>
-          <ul class="chips">
+          <ul class="chips" role="list">
             <li data-i18n="act.auto">Automotive engineering</li>
             <li data-i18n="act.gym">Gym training</li>
             <li data-i18n="act.cars">Cars</li>
@@ -164,7 +164,7 @@
         <p class="sec__num mono"><span>05</span> <span data-i18n="plan.label">Plans</span></p>
         <h2 class="sec__title" id="plan-title" data-i18n="plan.title">Where I am heading</h2>
       </header>
-      <ol class="route">
+      <ol class="route" role="list">
         <li class="route__step reveal"><span class="route__n mono" aria-hidden="true">01</span><span data-i18n="plan.1">Finish my bachelor's degree</span></li>
         <li class="route__step reveal"><span class="route__n mono" aria-hidden="true">02</span><span data-i18n="plan.2">Start a master's programme</span></li>
         <li class="route__step reveal"><span class="route__n mono" aria-hidden="true">03</span><span data-i18n="plan.3">Start working as a junior at an IT company</span></li>
@@ -179,7 +179,7 @@
       </header>
       <div class="contact reveal">
         <p class="contact__text" data-i18n="con.text">You can see my work and contact me on GitHub.</p>
-        <a class="contact__link" href="https://github.com/Bektemissov" rel="noopener" target="_blank">github.com/Bektemissov <span aria-hidden="true">↗</span></a>
+        <a class="contact__link" href="https://github.com/Bektemissov">github.com/Bektemissov <span aria-hidden="true">↗</span></a>
       </div>
       <aside class="privacy reveal" data-section="privacy" aria-labelledby="priv-title">
         <h3 class="privacy__title mono" id="priv-title" data-i18n="priv.title">Privacy</h3>

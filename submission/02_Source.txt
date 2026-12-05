@@ -2,7 +2,7 @@ TSIS #01 — source code
 Student: Iskander Bektemissov (24B031706), group Tuesday 13-16
 
 Repository (public): https://github.com/Bektemissov/tsis01-24B031706
-Release: the commit tagged v1.0
+Release: 53a1a1bd38617c65f65be85fc1fbeac7006650f1 (tag v1.0)
 Download of the release: https://github.com/Bektemissov/tsis01-24B031706/archive/refs/tags/v1.0.zip
 Vibe coding platform: Claude (Anthropic) — Claude desktop app, Code tab (agent mode), model claude-opus-5-5
 Vibe coding project link: none — the work was done in the Claude desktop app (Code tab) on a local computer;

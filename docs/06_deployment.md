@@ -57,6 +57,7 @@ The author also opened the live site on his own phone on 5 Dec 2026: languages, 
 - **Tag:** `v1.0` in https://github.com/Bektemissov/tsis01-24B031706 (graded release; download:
   https://github.com/Bektemissov/tsis01-24B031706/archive/refs/tags/v1.0.zip).
 - **Launch date:** 5 Dec 2026 (first upload; review fixes uploaded the same day as `?v=2`).
-- **Final commit identifier:** the full commit id of the tag is written in `submission/04_Demo.txt` and in this section
-  after tagging (a commit cannot contain its own id).
+- **Final commit identifier:** `53a1a1bd38617c65f65be85fc1fbeac7006650f1` (the commit tagged `v1.0`, 5 Dec 2026). It is recorded here and in
+  `submission/04_Demo.txt` by a later commit, because a commit cannot contain its own id. That later commit changes
+  only these records and the rebuilt submission files, not the website.
 - **Files on the host** are exactly `src/` of the release (checked by SHA-256 after the last upload).

@@ -4,7 +4,7 @@ Student: Iskander Bektemissov (24B031706), group Tuesday 13-16
 Public URL (HTTPS): https://bektemissov.freedev.app
 Languages: Kazakh (?lang=kk), Russian (?lang=ru), English (?lang=en) — buttons KK / RU / EN at the top
 Custom 404 page example: https://bektemissov.freedev.app/no-such-page
-Final commit: the commit tagged v1.0
+Final commit: 53a1a1bd38617c65f65be85fc1fbeac7006650f1 (tag v1.0)
 Repository: https://github.com/Bektemissov/tsis01-24B031706
 Launch date: 5 Dec 2026 (first upload); review fixes uploaded on 5 Dec 2026 (?v=2)
 

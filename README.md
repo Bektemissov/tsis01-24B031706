@@ -46,7 +46,8 @@ ai/                  exchange-01.md … records of the AI exchanges
 submission/          01_Report.pdf, 02_Source.txt, 03_AI_Evidence.pdf, 04_Demo.txt, 05_presentation.pptx
 AGENTS.md            instructions for AI agents working in this repository
 LICENSES.md          sources and licenses; LICENSE: MIT for the code
-submission.json      data for the submission form
+submission.json      data for the submission form (committed before the v1.0 tag, not attached to the form;
+                     group is exactly one of: Tue, 13 - 16 | Tue, 16 - 19 | Thu, 14 - 17)
 ```
 
 > This repository is public. Never commit passwords, tokens, test logins or private data.

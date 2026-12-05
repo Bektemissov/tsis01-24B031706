@@ -55,7 +55,7 @@ The author was asked what must not be published and answered "nothing" (5 Dec 20
 | RK-02 | Copyright | Copying a template, photos, fonts | No templates, photos or web fonts; all code and text written for this site; see [LICENSES.md](../LICENSES.md) |
 | RK-03 | False claims | AI adds "won a championship" or invents years | Every fact comes from the author's message; unclear items (school name, medal) were asked and confirmed |
 | RK-04 | Bias in generated text | Over-praising ("passionate expert"), stereotypes | Plain, factual sentences; no adjectives about skills; the author reads all three languages before release |
-| RK-05 | Translation quality | Wrong Kazakh words | Author reviews Kazakh and Russian text; untranslated keys are caught by T-02–T-04, T-07 |
+| RK-05 | Translation quality | Wrong Kazakh words | Author reviews Kazakh and Russian text; untranslated keys are caught by T-02–T-04, T-07. Done 5 Dec 2026: the author read all KK and RU text and found no errors (T-37); not checked by a second native speaker |
 | RK-06 | Account security | Sharing GitHub or hosting passwords with the AI | The author logged in himself in a private browser window; no passwords in chat, files or history |
 | RK-07 | Similarity with another student's site | Reusing another student's code or design | New design and code written from scratch for this site |
 | RK-08 | Secrets in a public repository | Tokens in history | No secrets exist; search before release (see 04_testing.md) |

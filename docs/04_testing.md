@@ -50,6 +50,7 @@ and the live site (checked after upload, see [06_deployment.md](06_deployment.md
 | T-28 | The author, MacBook, Safari | Open the site and look at the first screen | **Found DF-01** (bottom of the name cut off). After the fix and a hard reload (Cmd+Shift+R) the author confirmed: the name is fully visible. PASS |
 | T-29 | Another person (not the author) | Without hints: switch to Kazakh; find where Iskander studies; open the GitHub profile; find what the site does not collect | **NOT RUN yet** — to be done before release and recorded here |
 | T-30 | The author, his own phone (model not recorded) | Open the live site https://bektemissov.freedev.app, switch KK / RU / EN, open and close the menu, check that the name is not cut off | 5 Dec 2026: the author reported «Да, всё ок» — all three languages, the menu and the name work. PASS |
+| T-37 | The author | Read all Kazakh and Russian text on the site | 5 Dec 2026: the author reported «Тексты проверил, всё правильно» — no errors found. PASS. Not proofread by a second person |
 
 ## Defects and corrections
 
